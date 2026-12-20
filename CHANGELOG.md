@@ -2,7 +2,7 @@
 
 Resource Gantt 1.0.0 is a port of marcusolsson-gantt-panel v0.8.1 to current Grafana, as a new plugin.
 
-- Works on Grafana 13.2 and later.
+- Works on Grafana 13.4 and later.
 - New: one row per resource, with a step drawn on every resource it uses.
 - New: planned, plan aligned, actual and overlaid views.
 - New: focus on one process, dimming or hiding the others.
