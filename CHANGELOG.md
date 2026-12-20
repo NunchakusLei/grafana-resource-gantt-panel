@@ -1,3 +1,12 @@
+# Changelog
+
+## 1.0.0 (2026-12-20)
+
+
+### Features
+
+* add Resource Gantt panel ([2544d8c](https://github.com/NunchakusLei/grafana-resource-gantt-panel/commit/2544d8ce385fafc1eaf13a38fad2f0727ecb559e))
+
 ## Changes from marcusolsson-gantt-panel 0.8.1
 
 Resource Gantt 1.0.0 is a port of marcusolsson-gantt-panel v0.8.1 to current Grafana, as a new plugin.
