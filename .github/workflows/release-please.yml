@@ -1,0 +1,29 @@
+# Keeps a release pull request up to date from the conventional commits on main.
+# Merging that pull request bumps the version, updates CHANGELOG.md and creates the
+# tag vX.Y.Z, which starts the Release workflow (release.yml) that builds the plugin.
+name: Release Please
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          # A tag created with the default GITHUB_TOKEN does not start other workflows,
+          # so the Release workflow would not run. Save a personal access token as the
+          # repository secret RELEASE_PLEASE_TOKEN (contents, pull requests and issues: read
+          # and write) to have the tag start it and to run CI on the release pull request.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
