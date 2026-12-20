@@ -1,0 +1,12 @@
+## Changes from marcusolsson-gantt-panel 0.8.1
+
+Resource Gantt 1.0.0 is a port of marcusolsson-gantt-panel v0.8.1 to current Grafana, as a new plugin.
+
+- Works on Grafana 13.2 and later.
+- New: one row per resource, with a step drawn on every resource it uses.
+- New: planned, plan aligned, actual and overlaid views.
+- New: focus on one process, dimming or hiding the others.
+- New: optional automatic colors for text values.
+- New: color options, with a selector and a legend on the panel to switch what the bars are colored by.
+- Fixed: drag-to-zoom used the wrong vertical coordinate.
+- Removed: the unused "Size by" option.
