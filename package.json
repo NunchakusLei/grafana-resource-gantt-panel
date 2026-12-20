@@ -87,7 +87,7 @@
     "@grafana/i18n": "13.4.0",
     "@grafana/runtime": "13.4.0",
     "@grafana/schema": "13.4.0",
-    "@grafana/ui": "13.4.0",
+    "@grafana/ui": "100.0.0",
     "d3-array": "^3.2.5",
     "d3-axis": "^3.0.1",
     "d3-scale": "^4.0.3",
