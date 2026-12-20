@@ -1,0 +1,329 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Defaults: colour mappings by team, labels, data link",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "labelFields": ["team", "progress"],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        },
+        "colorByField": "team",
+        "colors": [
+          {
+            "text": "Planning",
+            "color": "blue"
+          },
+          {
+            "text": "Supply",
+            "color": "orange"
+          },
+          {
+            "text": "Workshop",
+            "color": "purple"
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "task"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Search for ${__value.text}",
+                    "url": "https://example.com/?q=${__value.text}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"task\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"start\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"end\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"team\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"progress\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"Design\",\n        1767600000000,\n        1767603600000,\n        \"Planning\",\n        100\n      ],\n      [\n        \"Procure parts\",\n        1767601800000,\n        1767607200000,\n        \"Supply\",\n        80\n      ],\n      [\n        \"Machining\",\n        1767606000000,\n        1767611400000,\n        \"Workshop\",\n        55\n      ],\n      [\n        \"Assembly\",\n        1767610800000,\n        1767615000000,\n        \"Workshop\",\n        30\n      ],\n      [\n        \"Inspection\",\n        1767614400000,\n        1767616200000,\n        \"Quality\",\n        10\n      ],\n      [\n        \"Packing\",\n        1767615900000,\n        null,\n        \"Supply\",\n        null\n      ]\n    ]\n  }\n]"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Numeric colour-by with thresholds, sorted by text descending",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "options": {
+        "labelFields": [],
+        "sortBy": "text",
+        "sortOrder": "desc",
+        "showYAxis": true,
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        },
+        "colorByField": "progress"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 30
+              },
+              {
+                "color": "green",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"task\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"start\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"end\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"team\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"progress\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"Design\",\n        1767600000000,\n        1767603600000,\n        \"Planning\",\n        100\n      ],\n      [\n        \"Procure parts\",\n        1767601800000,\n        1767607200000,\n        \"Supply\",\n        80\n      ],\n      [\n        \"Machining\",\n        1767606000000,\n        1767611400000,\n        \"Workshop\",\n        55\n      ],\n      [\n        \"Assembly\",\n        1767610800000,\n        1767615000000,\n        \"Workshop\",\n        30\n      ],\n      [\n        \"Inspection\",\n        1767614400000,\n        1767616200000,\n        \"Quality\",\n        10\n      ],\n      [\n        \"Packing\",\n        1767615900000,\n        null,\n        \"Supply\",\n        null\n      ]\n    ]\n  }\n]"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Group by team",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "options": {
+        "labelFields": [],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        },
+        "groupByField": "team"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"task\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"start\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"end\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"team\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"progress\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"Design\",\n        1767600000000,\n        1767603600000,\n        \"Planning\",\n        100\n      ],\n      [\n        \"Procure parts\",\n        1767601800000,\n        1767607200000,\n        \"Supply\",\n        80\n      ],\n      [\n        \"Machining\",\n        1767606000000,\n        1767611400000,\n        \"Workshop\",\n        55\n      ],\n      [\n        \"Assembly\",\n        1767610800000,\n        1767615000000,\n        \"Workshop\",\n        30\n      ],\n      [\n        \"Inspection\",\n        1767614400000,\n        1767616200000,\n        \"Quality\",\n        10\n      ],\n      [\n        \"Packing\",\n        1767615900000,\n        null,\n        \"Supply\",\n        null\n      ]\n    ]\n  }\n]"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Experiments: lock to extents, relative time, no Y-axis",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "options": {
+        "labelFields": [],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "showYAxis": false,
+        "experiments": {
+          "enabled": true,
+          "lockToExtents": true,
+          "relativeXAxis": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"task\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"start\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"end\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"team\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"progress\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"Design\",\n        1767600000000,\n        1767603600000,\n        \"Planning\",\n        100\n      ],\n      [\n        \"Procure parts\",\n        1767601800000,\n        1767607200000,\n        \"Supply\",\n        80\n      ],\n      [\n        \"Machining\",\n        1767606000000,\n        1767611400000,\n        \"Workshop\",\n        55\n      ],\n      [\n        \"Assembly\",\n        1767610800000,\n        1767615000000,\n        \"Workshop\",\n        30\n      ],\n      [\n        \"Inspection\",\n        1767614400000,\n        1767616200000,\n        \"Quality\",\n        10\n      ],\n      [\n        \"Packing\",\n        1767615900000,\n        null,\n        \"Supply\",\n        null\n      ]\n    ]\n  }\n]"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Help screen: no usable fields",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "options": {
+        "labelFields": [],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[{\"columns\": [{\"text\": \"name\", \"type\": \"string\"}, {\"text\": \"count\", \"type\": \"number\"}], \"rows\": [[\"a\", 1], [\"b\", 2]]}]"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Help screen: no data",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "options": {
+        "labelFields": [],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[]"
+        }
+      ]
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": ["resource-gantt"],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "2026-01-05T07:45:00.000Z",
+    "to": "2026-01-05T13:15:00.000Z"
+  },
+  "timepicker": {},
+  "timezone": "utc",
+  "title": "Resource Gantt: port checks",
+  "uid": "resource-gantt-port",
+  "version": 1
+}

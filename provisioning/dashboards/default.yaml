@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: 'Resource Gantt'
+    type: file
+    # Let dashboards loaded from these files be edited and saved in Grafana.
+    # Saved changes live in Grafana's database, not in the files.
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

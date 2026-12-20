@@ -1,0 +1,200 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Workshop schedule by resource: planned against actual",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "schedule-timescaledb"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "textField": "step",
+        "startField": "actual_start",
+        "endField": "actual_end",
+        "plannedStartField": "planned_start",
+        "plannedEndField": "planned_end",
+        "rowByField": "resource",
+        "stepIdField": "step_id",
+        "processIdField": "process_id",
+        "processNameField": "process_name",
+        "colorByField": "step_type",
+        "autoColors": true,
+        "labelFields": ["step_type"],
+        "sortBy": "text",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "viewMode": "overlaid",
+        "focusMode": "dim",
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        },
+        "colorByChoices": ["step_type", "process_name", "process_id"],
+        "colors": [
+          {
+            "text": "Cut",
+            "color": "orange"
+          },
+          {
+            "text": "Drill",
+            "color": "yellow"
+          },
+          {
+            "text": "Sand",
+            "color": "#8AB8FF"
+          },
+          {
+            "text": "Paint",
+            "color": "purple"
+          },
+          {
+            "text": "Assemble",
+            "color": "#1F60C4"
+          },
+          {
+            "text": "Inspect",
+            "color": "green"
+          },
+          {
+            "text": "Pack",
+            "color": "#C4162A"
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "schedule-timescaledb"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT\n  s.step_id,\n  s.description    AS step,\n  r.resource_name  AS resource,\n  s.process_id,\n  s.process_name,\n  s.step_type,\n  s.planned_start,\n  s.planned_end,\n  s.actual_start,\n  s.actual_end\nFROM steps s\nJOIN step_resources r USING (step_id)\nORDER BY s.planned_start, s.step_id, r.resource_name"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Original plan only, other processes hidden when one is focused",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "schedule-timescaledb"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "options": {
+        "textField": "step",
+        "startField": "actual_start",
+        "endField": "actual_end",
+        "plannedStartField": "planned_start",
+        "plannedEndField": "planned_end",
+        "rowByField": "resource",
+        "stepIdField": "step_id",
+        "processIdField": "process_id",
+        "processNameField": "process_name",
+        "colorByField": "step_type",
+        "autoColors": true,
+        "labelFields": ["step_type"],
+        "sortBy": "text",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "viewMode": "planned",
+        "focusMode": "hide",
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        },
+        "colorByChoices": ["step_type", "process_name", "process_id"],
+        "colors": [
+          {
+            "text": "Cut",
+            "color": "orange"
+          },
+          {
+            "text": "Drill",
+            "color": "yellow"
+          },
+          {
+            "text": "Sand",
+            "color": "#8AB8FF"
+          },
+          {
+            "text": "Paint",
+            "color": "purple"
+          },
+          {
+            "text": "Assemble",
+            "color": "#1F60C4"
+          },
+          {
+            "text": "Inspect",
+            "color": "green"
+          },
+          {
+            "text": "Pack",
+            "color": "#C4162A"
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "schedule-timescaledb"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT\n  s.step_id,\n  s.description    AS step,\n  r.resource_name  AS resource,\n  s.process_id,\n  s.process_name,\n  s.step_type,\n  s.planned_start,\n  s.planned_end,\n  s.actual_start,\n  s.actual_end\nFROM steps s\nJOIN step_resources r USING (step_id)\nORDER BY s.planned_start, s.step_id, r.resource_name"
+        }
+      ]
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": ["resource-gantt"],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "2026-01-05T07:55:00.000Z",
+    "to": "2026-01-05T11:00:00.000Z"
+  },
+  "timepicker": {},
+  "timezone": "utc",
+  "title": "Resource Gantt: sample schedule",
+  "uid": "resource-gantt-schedule",
+  "version": 1
+}

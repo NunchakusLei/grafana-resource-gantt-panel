@@ -1,0 +1,31 @@
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    build:
+      args:
+        # Pinned to the Grafana version this plugin is tested against.
+        grafana_version: ${GRAFANA_VERSION:-13.4.0}
+    environment:
+      # Read by provisioning/datasources/datasources.yml.
+      SCHEDULE_DB_PASSWORD: ${SCHEDULE_DB_PASSWORD:-resourcegantt-dev}
+    depends_on:
+      - timescaledb
+
+  # Test database with a sample schedule. For local development only.
+  timescaledb:
+    image: timescale/timescaledb:2.32.3-pg17
+    container_name: 'nunchakuslei-resourcegantt-timescaledb'
+    environment:
+      POSTGRES_DB: schedule
+      POSTGRES_PASSWORD: ${SCHEDULE_DB_PASSWORD:-resourcegantt-dev}
+    ports:
+      - 5432:5432/tcp
+    volumes:
+      # SQL files here run once, when the database is first created.
+      - ./provisioning/timescaledb:/docker-entrypoint-initdb.d:ro
+      - timescaledb-data:/var/lib/postgresql/data
+
+volumes:
+  timescaledb-data:
