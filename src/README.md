@@ -2,11 +2,21 @@
 
 A Gantt chart panel for Grafana that shows processes, their steps and the resources they use.
 
+![Three print jobs sharing a printer and a stapler: actual times drawn over the plan](https://raw.githubusercontent.com/NunchakusLei/grafana-resource-gantt-panel/main/src/img/screenshots/overlaid.png)
+
 It is a continuation of [marcusolsson-gantt-panel](https://github.com/marcusolsson/grafana-gantt-panel) by Marcus Olsson, ported to current Grafana, with three additions:
 
 - **Steps on several resources.** The Y-axis can have one row per resource, and a step that uses several resources is drawn on each of them.
 - **Planned against actual.** Show the plan, the execution, or both overlaid.
 - **Process focus.** Click a step or pick a process to dim or hide the steps of all other processes.
+
+The plan only, with steps that have not started drawn dashed:
+
+![The plan only](https://raw.githubusercontent.com/NunchakusLei/grafana-resource-gantt-panel/main/src/img/screenshots/planned.png)
+
+One process in focus, the others dimmed:
+
+![Focus on one process](https://raw.githubusercontent.com/NunchakusLei/grafana-resource-gantt-panel/main/src/img/screenshots/focus.png)
 
 ## Data
 

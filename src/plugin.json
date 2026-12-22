@@ -27,7 +27,11 @@
         "url": "https://github.com/marcusolsson/grafana-gantt-panel"
       }
     ],
-    "screenshots": [],
+    "screenshots": [
+      { "name": "Planned against actual, one row per resource", "path": "img/screenshots/overlaid.png" },
+      { "name": "The plan only", "path": "img/screenshots/planned.png" },
+      { "name": "Focus on one process", "path": "img/screenshots/focus.png" }
+    ],
     "version": "%VERSION%",
     "updated": "%TODAY%"
   },

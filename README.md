@@ -2,6 +2,8 @@
 
 A Gantt chart panel that shows processes, their steps and the resources they use. See [src/README.md](src/README.md) for what it does and the data it expects.
 
+![Three print jobs sharing a printer and a stapler: actual times drawn over the plan](src/img/screenshots/overlaid.png)
+
 This is a port of [marcusolsson-gantt-panel](https://github.com/marcusolsson/grafana-gantt-panel) v0.8.1 by Marcus Olsson (Apache-2.0), which stopped working on current Grafana. The original source is in that repository, at the `main` branch.
 
 - Plugin id: `nunchakuslei-resourcegantt-panel`
@@ -18,9 +20,10 @@ npm run dev        # build and watch
 npm run server     # Grafana on http://localhost:3000 and a TimescaleDB test database
 ```
 
-Two dashboards are provisioned:
+Three dashboards are provisioned:
 
 - **Resource Gantt: port checks** uses the TestData data source and exercises the original features.
+- **Resource Gantt: print jobs example** is the smallest example: three print jobs share a printer and a stapler, and each step also needs a worker. Its rows are written in the query itself, so it shows the row shape the panel expects. The catalog screenshots come from it.
 - **Resource Gantt: sample schedule** reads an invented workshop schedule from TimescaleDB. See `tools/sample-data` for how it is made.
 
 Changes to `src/plugin.json` need a restart of the Grafana container.

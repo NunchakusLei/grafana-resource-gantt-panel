@@ -1,0 +1,93 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Three print jobs sharing a printer and a stapler",
+      "type": "nunchakuslei-resourcegantt-panel",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "schedule-timescaledb"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "textField": "step",
+        "startField": "actual_start",
+        "endField": "actual_end",
+        "plannedStartField": "planned_start",
+        "plannedEndField": "planned_end",
+        "rowByField": "resource",
+        "stepIdField": "step_id",
+        "processIdField": "process_id",
+        "processNameField": "process_name",
+        "colorByField": "step_type",
+        "autoColors": true,
+        "labelFields": ["step_type"],
+        "sortBy": "text",
+        "sortOrder": "asc",
+        "showYAxis": true,
+        "viewMode": "overlaid",
+        "focusMode": "dim",
+        "experiments": {
+          "enabled": false,
+          "lockToExtents": false,
+          "relativeXAxis": false
+        },
+        "colorByChoices": ["step_type", "process_name", "process_id"],
+        "colors": [
+          {
+            "text": "Print",
+            "color": "#5794F2"
+          },
+          {
+            "text": "Staple",
+            "color": "orange"
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "schedule-timescaledb"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "-- Three print jobs share one printer and one stapler; each step also needs a worker.\nSELECT * FROM (VALUES\n  ('job-1-print', 'Print 40 pages', 'Printer', 'job-1', 'Print job 1', 'Print', '2026-01-05 09:00:00+00'::timestamptz, '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:00:00+00'::timestamptz, '2026-01-05 09:17:00+00'::timestamptz),\n  ('job-1-print', 'Print 40 pages', 'Worker 1', 'job-1', 'Print job 1', 'Print', '2026-01-05 09:00:00+00'::timestamptz, '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:00:00+00'::timestamptz, '2026-01-05 09:17:00+00'::timestamptz),\n  ('job-1-staple', 'Staple', 'Stapler', 'job-1', 'Print job 1', 'Staple', '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:25:00+00'::timestamptz, '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:24:00+00'::timestamptz),\n  ('job-1-staple', 'Staple', 'Worker 1', 'job-1', 'Print job 1', 'Staple', '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:25:00+00'::timestamptz, '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:24:00+00'::timestamptz),\n  ('job-2-print', 'Print 40 pages', 'Printer', 'job-2', 'Print job 2', 'Print', '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:40:00+00'::timestamptz, '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:38:00+00'::timestamptz),\n  ('job-2-print', 'Print 40 pages', 'Worker 2', 'job-2', 'Print job 2', 'Print', '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:40:00+00'::timestamptz, '2026-01-05 09:20:00+00'::timestamptz, '2026-01-05 09:38:00+00'::timestamptz),\n  ('job-2-staple', 'Staple', 'Stapler', 'job-2', 'Print job 2', 'Staple', '2026-01-05 09:40:00+00'::timestamptz, '2026-01-05 09:45:00+00'::timestamptz, NULL::timestamptz, NULL::timestamptz),\n  ('job-2-staple', 'Staple', 'Worker 2', 'job-2', 'Print job 2', 'Staple', '2026-01-05 09:40:00+00'::timestamptz, '2026-01-05 09:45:00+00'::timestamptz, NULL::timestamptz, NULL::timestamptz),\n  ('job-3-print', 'Print 10 pages', 'Printer', 'job-3', 'Print job 3', 'Print', '2026-01-05 09:40:00+00'::timestamptz, '2026-01-05 09:46:00+00'::timestamptz, NULL::timestamptz, NULL::timestamptz),\n  ('job-3-print', 'Print 10 pages', 'Worker 1', 'job-3', 'Print job 3', 'Print', '2026-01-05 09:40:00+00'::timestamptz, '2026-01-05 09:46:00+00'::timestamptz, NULL::timestamptz, NULL::timestamptz),\n  ('job-3-staple', 'Staple', 'Stapler', 'job-3', 'Print job 3', 'Staple', '2026-01-05 09:46:00+00'::timestamptz, '2026-01-05 09:49:00+00'::timestamptz, NULL::timestamptz, NULL::timestamptz),\n  ('job-3-staple', 'Staple', 'Worker 1', 'job-3', 'Print job 3', 'Staple', '2026-01-05 09:46:00+00'::timestamptz, '2026-01-05 09:49:00+00'::timestamptz, NULL::timestamptz, NULL::timestamptz)\n) AS t (step_id, step, resource, process_id, process_name, step_type,\n        planned_start, planned_end, actual_start, actual_end)\nORDER BY planned_start, step_id, resource"
+        }
+      ]
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": ["resource-gantt"],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "2026-01-05T08:57:00.000Z",
+    "to": "2026-01-05T09:52:00.000Z"
+  },
+  "timepicker": {},
+  "timezone": "utc",
+  "title": "Resource Gantt: print jobs example",
+  "uid": "resource-gantt-print-jobs",
+  "version": 1
+}
