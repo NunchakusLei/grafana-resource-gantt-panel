@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* add screenshots for the plugin catalog ([bef5e1f](https://github.com/NunchakusLei/grafana-resource-gantt-panel/commit/bef5e1fd59f3701ace537d42df20bfaf476cef30))
+
 ## 1.0.0 (2026-12-20)
 
 
