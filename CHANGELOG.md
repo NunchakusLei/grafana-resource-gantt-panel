@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.1...v1.0.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** override parse5 to 8.1.1 to clear a security advisory ([dd5a13b](https://github.com/NunchakusLei/grafana-resource-gantt-panel/commit/dd5a13b3be4288b253e9ea463d167946d5b22c99))
+
 ## [1.0.1](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.0...v1.0.1) (2026-12-22)
 
 
