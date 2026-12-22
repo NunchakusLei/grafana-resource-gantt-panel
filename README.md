@@ -8,7 +8,7 @@ This is a port of [marcusolsson-gantt-panel](https://github.com/marcusolsson/gra
 
 - Plugin id: `nunchakuslei-resourcegantt-panel`
 - Requires Grafana 13.4.0 or later
-- Unsigned, for private use
+- Release builds are unsigned; see [Install on a Grafana server](#install-on-a-grafana-server) for loading one before the plugin is in the Grafana catalog
 
 ## Develop
 
