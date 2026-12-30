@@ -8,7 +8,7 @@ This is a port of [marcusolsson-gantt-panel](https://github.com/marcusolsson/gra
 
 - Plugin id: `nunchakuslei-resourcegantt-panel`
 - Requires Grafana 13.4.0 or later
-- Release builds are unsigned; see [Install on a Grafana server](#install-on-a-grafana-server) for loading one before the plugin is in the Grafana catalog
+- See [Install on a Grafana server](#install-on-a-grafana-server) for loading a release build by hand
 
 ## Develop
 
@@ -83,3 +83,5 @@ Releases are made by [release-please](https://github.com/googleapis/release-plea
 3. The tag starts the Release workflow, which builds the plugin and attaches the zip to a draft GitHub release. Review the draft and publish it.
 
 Step 3 needs a personal access token saved as the repository secret `RELEASE_PLEASE_TOKEN`, with read and write access to contents, pull requests and issues (release-please labels its pull request). Without it the pull request and tag are still created, but the tag does not start the Release workflow.
+
+The Release workflow signs the build when the repository secret `GRAFANA_ACCESS_POLICY_TOKEN` holds a Grafana Cloud access policy token with the `plugins:write` scope. Without it the build is unsigned.
