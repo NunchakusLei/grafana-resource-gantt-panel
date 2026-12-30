@@ -224,7 +224,10 @@ export const GanttChart = ({
     value: group,
   }));
 
-  const currentGroup = group ?? (selectableGroups.length > 0 ? selectableGroups[0].value : undefined);
+  // A selected group can leave the data, for example when a dashboard variable
+  // changes the query. Fall back to the first group then.
+  const firstGroup = selectableGroups.length > 0 ? selectableGroups[0].value : undefined;
+  const currentGroup = group !== undefined && Object.hasOwn(groups, group) ? group : firstGroup;
 
   const experimentsEnabled = Boolean(experiments?.enabled);
   const lockToExtents = experimentsEnabled && Boolean(experiments?.lockToExtents);
@@ -232,8 +235,7 @@ export const GanttChart = ({
 
   const absoluteMode = experimentsEnabled ? !lockToExtents : currentGroup === undefined;
 
-  const indexes =
-    selectableGroups.length > 0 && currentGroup ? groups[currentGroup] : textField.values.map((_, idx) => idx);
+  const indexes = currentGroup !== undefined ? groups[currentGroup] : textField.values.map((_, idx) => idx);
 
   // One bar per data row. A step that uses several resources arrives as
   // several rows with the same step id.
