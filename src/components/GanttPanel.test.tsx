@@ -1,5 +1,5 @@
 import { dateTime, FieldType, LoadingState, PanelProps, toDataFrame } from '@grafana/data';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { GanttOptions } from '../types';
 import { GanttPanel } from './GanttPanel';
@@ -15,7 +15,7 @@ const defaultOptions: GanttOptions = {
   experiments: { enabled: false, lockToExtents: false, relativeXAxis: false },
 };
 
-const renderPanel = (fields: Array<{ name: string; type: FieldType; values: unknown[] }>, options = {}) => {
+const panelProps = (fields: Array<{ name: string; type: FieldType; values: unknown[] }>, options = {}) => {
   const timeRange = { from: dateTime(T0), to: dateTime(T0 + 60 * MINUTE), raw: { from: 'now-1h', to: 'now' } };
   const props = {
     id: 1,
@@ -28,8 +28,11 @@ const renderPanel = (fields: Array<{ name: string; type: FieldType; values: unkn
     onChangeTimeRange: jest.fn(),
   } as unknown as PanelProps<GanttOptions>;
 
-  return render(<GanttPanel {...props} />);
+  return props;
 };
+
+const renderPanel = (fields: Array<{ name: string; type: FieldType; values: unknown[] }>, options = {}) =>
+  render(<GanttPanel {...panelProps(fields, options)} />);
 
 const taskFields = [
   { name: 'task', type: FieldType.string, values: ['A', 'B'] },
@@ -38,9 +41,39 @@ const taskFields = [
 ];
 
 describe('GanttPanel', () => {
-  it('shows the help screen when there is no data', () => {
+  it('says there is no data when the query returns no frame', () => {
     renderPanel([]);
-    expect(screen.getByTestId('gantt-wizard')).toBeInTheDocument();
+    expect(screen.getByTestId('gantt-no-data')).toHaveTextContent('No data');
+    expect(screen.queryByTestId('gantt-wizard')).not.toBeInTheDocument();
+  });
+
+  it('says there is no data when the query returns no rows', () => {
+    renderPanel([
+      { name: 'task', type: FieldType.string, values: [] },
+      { name: 'start', type: FieldType.time, values: [] },
+      { name: 'end', type: FieldType.time, values: [] },
+    ]);
+    expect(screen.getByTestId('gantt-no-data')).toHaveTextContent('No data');
+    expect(screen.queryByTestId('gantt-wizard')).not.toBeInTheDocument();
+  });
+
+  it('falls back to the first group when the selected group leaves the data', () => {
+    const grouped = (groups: string[]) => [
+      { name: 'task', type: FieldType.string, values: groups.map((g) => `Task ${g}`) },
+      { name: 'start', type: FieldType.time, values: groups.map(() => T0) },
+      { name: 'end', type: FieldType.time, values: groups.map(() => T0 + 5 * MINUTE) },
+      { name: 'team', type: FieldType.string, values: groups },
+    ];
+    const { rerender } = renderPanel(grouped(['x', 'y']), { groupByField: 'team' });
+    const select = screen.getByRole('combobox');
+    fireEvent.click(select);
+    fireEvent.change(select, { target: { value: 'y' } });
+    fireEvent.keyDown(select, { key: 'Enter' });
+    expect(select).toHaveValue('y');
+
+    rerender(<GanttPanel {...panelProps(grouped(['x']), { groupByField: 'team' })} />);
+    expect(screen.getAllByTestId('gantt-task')).toHaveLength(1);
+    expect(screen.getByRole('combobox')).toHaveValue('x');
   });
 
   it('shows the help screen when a required field is missing', () => {

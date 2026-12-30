@@ -22,11 +22,22 @@ export const GanttPanel = ({ options, data, width, height, timeRange, onChangeTi
   // Only the first data frame is used.
   const frame = data.series[0];
 
-  // Display help text if no data was found.
-  if (!frame) {
+  // A query that returns nothing is not a configuration problem: the time
+  // range or a filter may just be empty.
+  if (!frame || frame.length === 0) {
     return (
-      <div style={{ width, height }}>
-        <PanelWizard {...usage} />
+      <div
+        data-testid="gantt-no-data"
+        style={{
+          width,
+          height,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: theme.colors.text.secondary,
+        }}
+      >
+        No data
       </div>
     );
   }
