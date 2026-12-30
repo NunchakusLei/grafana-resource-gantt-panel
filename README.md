@@ -7,7 +7,7 @@ A Gantt chart panel that shows processes, their steps and the resources they use
 This is a port of [marcusolsson-gantt-panel](https://github.com/marcusolsson/grafana-gantt-panel) v0.8.1 by Marcus Olsson (Apache-2.0), which stopped working on current Grafana. The original source is in that repository, at the `main` branch.
 
 - Plugin id: `nunchakuslei-resourcegantt-panel`
-- Requires Grafana 13.4.0 or later
+- Requires Grafana 13.0.0 or later
 - See [Install on a Grafana server](#install-on-a-grafana-server) for loading a release build by hand
 
 ## Develop
