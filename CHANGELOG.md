@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.2...v1.0.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* keep working when the selected group leaves the data ([48a0132](https://github.com/NunchakusLei/grafana-resource-gantt-panel/commit/48a0132f39816b266e0a65ddf7f5fd439d456864))
+* show "No data" when the query returns no rows ([ba20b21](https://github.com/NunchakusLei/grafana-resource-gantt-panel/commit/ba20b21a4aef31e749f3aed6f4a6c47acd3374ec))
+
 ## [1.0.2](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.1...v1.0.2) (2026-12-22)
 
 
