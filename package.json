@@ -1,6 +1,6 @@
 {
   "name": "resource-gantt",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Grafana panel: Gantt chart of processes, their steps and the resources they use",
   "repository": {
     "type": "git",
