@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.3...v1.0.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* build releases with Node.js 24 so they can be signed ([77f0355](https://github.com/NunchakusLei/grafana-resource-gantt-panel/commit/77f03550a349442069f161b21169eeaadea8e8a0))
+
 ## [1.0.3](https://github.com/NunchakusLei/grafana-resource-gantt-panel/compare/v1.0.2...v1.0.3) (2026-12-30)
 
 
